@@ -93,6 +93,7 @@ let isHoveringOpaque = false;
         });
     }
 
+    // Changing goat states 
     function onOpaqueLeave() {
         document.getElementById('kid2-img').style.display = 'none';
         document.getElementById('kid1-img').style.display = 'inline';
@@ -129,6 +130,7 @@ container.addEventListener('mouseleave', () => {
 
 
 
+// Flame effect
 const flameContainer = document.getElementById('flame-container');
 let lastParticle = 0;
 
@@ -185,7 +187,7 @@ function createEmber(x, y) {
 
         // Random drifting movement
         vx: (Math.random() - 0.5) * 2,
-        vy: -Math.random() * 1 - 0.4,
+        vy: -Math.random() * 0.4 - 0.4,
 
         size: Math.random() * 2 + 1,
         life: 1,

@@ -7,10 +7,26 @@
     <title>saatlaas</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Inknut+Antiqua:wght@300;400;500;600;700;800;900&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Petrona:ital,wght@0,100..900;1,100..900&family=Platypi:ital,wght@0,300..800;1,300..800&family=Syne+Tactile&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background-color: #1f332e;
+            color: #e2d6d4;
+            font-family: "Platypi", serif;
+            font-weight: 300;
+        }
+
+        /* .navbar {
+            font-family: "Syne Tactile", system-ui;
+        } */
+
+        .nav-links a:hover {
+            color: rgb(247, 202, 143)
+        }
+    </style>
   </head>
-  <body>   
+  <body class="home">   
     <!-- Navbar -->
     <div>
         <nav class="navbar">
@@ -18,7 +34,7 @@
             <div class="nav-left">saatlaas</div>
 
             <!-- middle -->
-           <a href="index.html"><img class="nav-center" src="assets/logo1.PNG"></a>
+           <a href="index.html"><img class="nav-center" src="assets/logo11.png"></a>
 
             <!-- right column -->
             <ul class="nav-links">
@@ -30,11 +46,36 @@
         </nav>
     </div>
 
-    <div style="flex: 0.5; display: flex; justify-content: center; align-items: center" class="">
-        <p>Writing page in progress</p>
+    <!-- Writing -->
+    <div class="writing-section">
+       <div class="page-title"> 
+          <p>Writing</p>
+       </div>
+
+       <!-- Grid format -->
+       <div class="parent">
+        <div class="child">
+          <div class="img-placeholder">Image</div>
+          Pachinko and the Possibilities of a Global Audience</div>
+        <div class="child">
+          <div class="img-placeholder">Image</div>
+          Hager Fikir | ሐገር ፍቅር</div>
+        <div class="child">
+          <div class="img-placeholder">Image</div>
+          Firé | ፍሬ</div>
+        <div class="child">
+          <div class="img-placeholder">Image</div>
+          A Joint Emotional World: Edwidge Danticat</div>
+        <div class="child">
+          <div class="img-placeholder">Image</div>
+          Time Travelin’</div>
+        <div class="child">
+          <div class="img-placeholder">Image</div>
+          Calling the Clouds Home</div>
+       </div>
     </div>
 
-
+    
     <script src="script.js">
     </script>
   </body>
