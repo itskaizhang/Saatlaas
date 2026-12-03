@@ -51,6 +51,22 @@ body.home{
     color: rgb(131, 15, 15);
 }
 
+/* Links */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+a:hover {
+    text-decoration:underline;
+    color: rgb(247, 202, 143);
+}
+
+::selection {
+    color: rgb(230, 164, 114); 
+    background-color: rgb(57, 89, 57);
+}
+
 
 /* Homepage bio */
 .bio-section {
