@@ -27,6 +27,8 @@
     </style>
   </head>
   <body>   
+    <canvas id="light-trail"></canvas>
+
     <!-- Navbar -->
     <div>
         <nav class="navbar">
@@ -47,14 +49,41 @@
     </div>
 
     <div class="about-container">
-        <div class="about-image">
-            <img src="assets/heran-pic.jpg" alt="Heran Abate profile photo">
+        <div class="about-image-container">
+
+            <!-- Default portrait -->
+            <div id="heran-pic" class="about-image active">
+                <img src="assets/heran-pic.jpg" alt="Heran Abate profile photo">
+            </div>
+        
+            <!-- Hover images -->
+            <div id="highland-img" class="about-image">
+                <img src="assets/about/highland landscape.jpg" alt="Highland landscape">
+            </div>
+        
+            <div id="snacking-img" class="about-image">
+                <img src="assets/about/snacking before sunset.JPG" alt="Snacking before sunset">
+            </div>
+        
+            <div id="lowlands-img" class="about-image">
+                <img src="assets/about/lowlands landscape.jpg" alt="Lowlands landscape">
+            </div>
+
+            <div id="theAnd-img" class="about-image">
+                <img src="assets/production/theAnd-1.png" alt="{The And} cover photo">
+            </div>
+        
         </div>
 
+
+        <!-- About text -->
         <div class="about-bio">
             <p>Heran is a writer and producer of fiction, film and new media projects. Born in Addis Ababa and based in Brooklyn, her creative practice seeks to break through borders real and imagined.</p>
     
-            <p>She has won an Emmy for {The And}, a short doc series she produced. Her writing is rooted in told stories, fieldwork and an original archive of photographs, letters and found objects gathered over a decade of collaborative research.</p>
+            <p>She has won an Emmy for <a href="https://www.youtube.com/watch?v=GwNGCVpaOfE&vl=en" target="_blank" id="theAnd-txt" class="about-textflames">{The And}</a>, a short doc series she produced. Her writing is rooted in 
+                <a id="toldstories-txt" class="about-textflames">told stories</a>, 
+                <a id="fieldwork-txt" class="about-textflames">fieldwork</a> and 
+                <a id="ogarchive-txt" class="about-textflames">an original archive</a> of photographs, letters and found objects gathered over a decade of collaborative research.</p>
     
             <p>Her short fiction has been published in Michigan Quarterly Review, Kweli Journal and the Caine Prize Anthology among others. Her work has been supported by the New York Foundation for the Arts (NYFA), Djerassi Resident Artists Program (California), the Caine Prize Residency (Rwanda) and Kwani? Writing Workshop (Kenya).</p>
     
@@ -64,7 +93,6 @@
             </p>
         </div>
     </div>
-
     <script src="script.js">
     </script>
   </body>

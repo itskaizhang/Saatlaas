@@ -10,7 +10,6 @@
 // });
 
 
-
 // Threshold for “transparent enough” (α ≤ 0.1)
 const TRANSPARENCY_THRESHOLD = 0.999;
 
@@ -116,144 +115,188 @@ let isHoveringOpaque = false;
 })();
 
 
-container.addEventListener('mousemove', () => {
-    console.log("mouse entered container");
-    container.addEventListener('mousemove', hitTest())
+// container.addEventListener('mousemove', () => {
+//     console.log("mouse entered container");
+//     container.addEventListener('mousemove', hitTest())
+// });
+
+// container.addEventListener('mouseleave', () => {
+//     if (isHoveringOpaque) {
+//         isHoveringOpaque = false;
+//         onOpaqueLeave();
+//     }
+// });
+
+
+// -------------------------------------------------------------------
+
+// Bio: hovering select text replaces bio pic with relevant image
+// document.getElementById('toldstories-txt').addEventListener('mouseenter', () => {
+//     document.getElementById('heran-pic').style.display = 'none';
+//     document.getElementById('highland-img').style.display = 'inline';
+// });
+
+// document.getElementById('toldstories-txt').addEventListener('mouseleave', () => {
+//     document.getElementById('highland-img').style.display = 'none';
+//     document.getElementById('heran-pic').style.display = 'inline';
+// });
+
+// document.getElementById('fieldwork-txt').addEventListener('mouseenter', () => {
+//     document.getElementById('heran-pic').style.display = 'none';
+//     document.getElementById('snacking-img').style.display = 'inline';
+// });
+
+// document.getElementById('fieldwork-txt').addEventListener('mouseleave', () => {
+//     document.getElementById('snacking-img').style.display = 'none';
+//     document.getElementById('heran-pic').style.display = 'inline';
+// });
+
+// document.getElementById('ogarchive-txt').addEventListener('mouseenter', () => {
+//     document.getElementById('heran-pic').style.display = 'none';
+//     document.getElementById('lowlands-img').style.display = 'inline';
+// });
+
+// document.getElementById('ogarchive-txt').addEventListener('mouseleave', () => {
+//     document.getElementById('lowlands-img').style.display = 'none';
+//     document.getElementById('heran-pic').style.display = 'inline';
+// });
+
+
+const heranPic = document.getElementById('heran-pic');
+
+function showImage(imageId) {
+    document.querySelectorAll('.about-image').forEach(img => {
+        img.classList.remove('active');
+    });
+
+    document.getElementById(imageId).classList.add('active');
+}
+
+function resetImage() {
+    showImage('heran-pic');
+}
+
+document.getElementById('toldstories-txt')
+    .addEventListener('mouseenter', () => showImage('highland-img'));
+
+document.getElementById('fieldwork-txt')
+    .addEventListener('mouseenter', () => showImage('snacking-img'));
+
+document.getElementById('ogarchive-txt')
+    .addEventListener('mouseenter', () => showImage('lowlands-img'));
+
+document.getElementById('theAnd-txt')
+    .addEventListener('mouseenter', () => showImage('theAnd-img'));
+
+
+['toldstories-txt', 'fieldwork-txt', 'ogarchive-txt', 'theAnd-txt'].forEach(id => {
+    document.getElementById(id).addEventListener('mouseleave', resetImage);
 });
 
-container.addEventListener('mouseleave', () => {
-    if (isHoveringOpaque) {
-        isHoveringOpaque = false;
-        onOpaqueLeave();
+
+// -------------------------------------------------------------------
+
+
+// ember effect over text
+const emberTargets = document.querySelectorAll('.about-textflames');
+const emberCanvas = document.getElementById('light-trail');
+
+if (emberCanvas) {
+    const emberCtx = emberCanvas.getContext('2d');
+
+    let embers = [];
+    let lastMouse = null;
+
+    function resizeEmberCanvas() {
+        const dpr = window.devicePixelRatio || 1;
+        emberCanvas.width = window.innerWidth * dpr;
+        emberCanvas.height = window.innerHeight * dpr;
+        emberCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
-});
 
+    resizeEmberCanvas();
+    window.addEventListener('resize', resizeEmberCanvas);
 
+    function createEmber(x, y) {
+        const colors = ['#ff3b1f', '#ff6a00', '#ff9e45', '#6b95e3'];
 
-// Flame effect
-const flameContainer = document.getElementById('flame-container');
-let lastParticle = 0;
+        embers.push({
+            x, y,
+            vx: (Math.random() - 0.5) * 1.5,
+            vy: -Math.random() * 0.5 - 0.3,
+            size: Math.random() * 1.5 + 0.5,
+            life: 1,
+            decay: Math.random() * 0.08 + 0.006,
+            color: colors[Math.floor(Math.random() * colors.length)]
+        });
+    }
 
-document.addEventListener('mousemove', (e) => {
+    // Attach the effect to every matching text element
+    emberTargets.forEach((emberTarget) => {
+        let lastMouse = null;
 
-    const now = Date.now();
+        emberTarget.addEventListener('mouseenter', (e) => {
+            lastMouse = { x: e.clientX, y: e.clientY };
+        });
 
-    // Control particle frequency
-    if (now - lastParticle < 0) return;
-    lastParticle = now;
+        emberTarget.addEventListener('mousemove', (e) => {
+            const currentX = e.clientX;
+            const currentY = e.clientY;
 
-    const particle = document.createElement('div');
-    particle.classList.add('light-particle');
+            if (lastMouse) {
+                const dx = currentX - lastMouse.x;
+                const dy = currentY - lastMouse.y;
+                const distance = Math.hypot(dx, dy);
+                const count = Math.ceil(distance / 3);
 
-    particle.style.left = `${e.clientX}px`;
-    particle.style.top = `${e.clientY}px`;
+                for (let i = 0; i < count; i++) {
+                    const t = i / Math.max(count, 1);
+                    createEmber(
+                        lastMouse.x + dx * t,
+                        lastMouse.y + dy * t
+                    );
+                }
+            }
 
-    flameContainer.appendChild(particle);
+            lastMouse = { x: currentX, y: currentY };
+        });
 
-    particle.addEventListener('animationend', () => {
-        particle.remove();
+        emberTarget.addEventListener('mouseleave', () => {
+            lastMouse = null;
+        });
     });
-});
 
-const canvas = document.getElementById('light-trail');
-const ctx = canvas.getContext('2d');
+    function animateEmbers() {
+        emberCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
-let particles = [];
-let previousMouse = null;
+        embers.forEach((p) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy -= 0.012;
+            p.life -= p.decay;
 
-function resizeCanvas() {
-    const dpr = window.devicePixelRatio || 1;
+            const alpha = Math.max(0, p.life);
+            const flicker = 0.7 + Math.random() * 0.3;
+            const radius = p.size * 2.5;
 
-    canvas.width = window.innerWidth * dpr;
-    canvas.height = window.innerHeight * dpr;
-
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-}
-
-resizeCanvas();
-window.addEventListener('resize', resizeCanvas);
-
-// Create an ember
-function createEmber(x, y) {
-    const colors = [
-        '#ff3b1f', // red
-        '#ff6a00', // orange
-        '#6b95e3'
-    ];
-    
-    particles.push({
-        x: x,
-        y: y,
-
-        // Random drifting movement
-        vx: (Math.random() - 0.5) * 2,
-        vy: -Math.random() * 0.4 - 0.4,
-
-        size: Math.random() * 2 + 1,
-        life: 1,
-        decay: Math.random() * 0.015 + 0.008,
-
-        flicker: Math.random(),
-        color: colors[Math.floor(Math.random() * colors.length)]
-
-    });
-}
-
-// Spawn embers along mouse movement
-document.addEventListener('mousemove', (e) => {
-    if (previousMouse) {
-        const dx = e.clientX - previousMouse.x;
-        const dy = e.clientY - previousMouse.y;
-
-        const distance = Math.hypot(dx, dy);
-        const count = Math.ceil(distance / 8);
-
-        for (let i = 0; i < count; i++) {
-            const t = i / Math.max(count, 1);
-
-            createEmber(
-                previousMouse.x + dx * t,
-                previousMouse.y + dy * t
+            const gradient = emberCtx.createRadialGradient(
+                p.x, p.y, 0,
+                p.x, p.y, radius * 2
             );
-        }
+
+            gradient.addColorStop(0, `rgba(255, 190, 110, ${alpha * flicker})`);
+            gradient.addColorStop(0.4, `rgba(255, 90, 30, ${alpha * 0.4})`);
+            gradient.addColorStop(1, 'rgba(255, 50, 0, 0)');
+
+            emberCtx.beginPath();
+            emberCtx.arc(p.x, p.y, radius * 2, 0, Math.PI * 2);
+            emberCtx.fillStyle = gradient;
+            emberCtx.fill();
+        });
+
+        embers = embers.filter(p => p.life > 0);
+        requestAnimationFrame(animateEmbers);
     }
 
-    previousMouse = {
-        x: e.clientX,
-        y: e.clientY
-    };
-});
-
-// Animate embers
-function animate() {
-    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-
-    particles.forEach((p) => {
-        p.x += p.vx;
-        p.y += p.vy;
-
-        // Slight upward acceleration
-        p.vy -= 0.015;
-
-        p.life -= p.decay;
-
-        // Flickering brightness
-        const flicker = 0.7 + Math.random() * 0.3;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-
-        ctx.fillStyle = `rgba(255, ${Math.floor(150 + 80 * flicker)}, 65, ${Math.max(0, p.life) * flicker})`;
-
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = p.color;
-
-        ctx.fill();
-    });
-
-    particles = particles.filter(p => p.life > 0);
-
-    requestAnimationFrame(animate);
+    animateEmbers();
 }
-
-animate();
