@@ -94,13 +94,17 @@ let isHoveringOpaque = false;
 
     // Changing goat states 
     function onOpaqueLeave() {
-        document.getElementById('kid2-img').style.display = 'none';
-        document.getElementById('kid1-img').style.display = 'inline';
+        document.getElementById('kid2-img')?.style.setProperty('display', 'none');
+        document.getElementById('kid1-img')?.style.setProperty('display', 'inline');
+    
+        document.querySelector('.bio-placement')?.classList.remove('goat-hover');
     }
-
+    
     function onOpaqueEnter() {
-        document.getElementById('kid1-img').style.display = 'none';
-        document.getElementById('kid2-img').style.display = 'inline';
+        document.getElementById('kid1-img')?.style.setProperty('display', 'none');
+        document.getElementById('kid2-img')?.style.setProperty('display', 'inline');
+    
+        document.querySelector('.bio-placement')?.classList.add('goat-hover');
     }
 
 
@@ -161,38 +165,41 @@ let isHoveringOpaque = false;
 //     document.getElementById('heran-pic').style.display = 'inline';
 // });
 
-
-const heranPic = document.getElementById('heran-pic');
+// About page: image hover effects
+const aboutHoverMap = {
+    'toldstories-txt': 'highland-img',
+    'fieldwork-txt': 'snacking-img',
+    'ogarchive-txt': 'lowlands-img',
+    'theAnd-txt': 'theAnd-img'
+};
 
 function showImage(imageId) {
     document.querySelectorAll('.about-image').forEach(img => {
         img.classList.remove('active');
     });
 
-    document.getElementById(imageId).classList.add('active');
+    const targetImage = document.getElementById(imageId);
+
+    if (targetImage) {
+        targetImage.classList.add('active');
+    }
 }
 
 function resetImage() {
     showImage('heran-pic');
 }
 
-document.getElementById('toldstories-txt')
-    .addEventListener('mouseenter', () => showImage('highland-img'));
+Object.entries(aboutHoverMap).forEach(([textId, imageId]) => {
+    const textElement = document.getElementById(textId);
 
-document.getElementById('fieldwork-txt')
-    .addEventListener('mouseenter', () => showImage('snacking-img'));
+    if (textElement) {
+        textElement.addEventListener('mouseenter', () => {
+            showImage(imageId);
+        });
 
-document.getElementById('ogarchive-txt')
-    .addEventListener('mouseenter', () => showImage('lowlands-img'));
-
-document.getElementById('theAnd-txt')
-    .addEventListener('mouseenter', () => showImage('theAnd-img'));
-
-
-['toldstories-txt', 'fieldwork-txt', 'ogarchive-txt', 'theAnd-txt'].forEach(id => {
-    document.getElementById(id).addEventListener('mouseleave', resetImage);
+        textElement.addEventListener('mouseleave', resetImage);
+    }
 });
-
 
 // -------------------------------------------------------------------
 
@@ -300,3 +307,57 @@ if (emberCanvas) {
 
     animateEmbers();
 }
+
+
+// hover to reveal images in writing 
+
+const workItems = document.querySelectorAll('.work-item');
+
+workItems.forEach(item => {
+    const link = item.querySelector('a');
+    const image = item.querySelector('.work-image');
+
+    // Skip entries without an image
+    if (!image || !link) return;
+
+    link.addEventListener('mouseenter', () => {
+
+        // Image dimensions
+        const imageWidth = 350;
+        const imageHeight = 310;
+        const margin = 20;
+
+        // Random screen coordinates
+        const maxX = Math.max(margin, window.innerWidth - imageWidth - margin);
+        const maxY = Math.max(margin, window.innerHeight - imageHeight - margin);
+
+        const randomX = margin + Math.random() * (maxX - margin);
+        const randomY = margin + Math.random() * (maxY - margin);
+
+        // Position image
+        image.style.left = `${randomX}px`;
+        image.style.top = `${randomY}px`;
+
+        // Reveal image
+        image.classList.add('active');
+    });
+
+    link.addEventListener('mouseleave', () => {
+        image.classList.remove('active');
+    });
+});
+
+
+
+// const goat = document.querySelectorAll('.clickable-transparency');
+// const bioPlacement = document.querySelector('.bio-placement');
+
+// if (goat && bioPlacement) {
+//     goat.addEventListener('mouseenter', () => {
+//         bioPlacement.classList.add('goat-hover');
+//     });
+
+//     goat.addEventListener('mouseleave', () => {
+//         bioPlacement.classList.remove('goat-hover');
+//     });
+// }
