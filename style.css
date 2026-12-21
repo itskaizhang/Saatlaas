@@ -51,6 +51,16 @@ body.home{
     color: rgb(131, 15, 15);
 }
 
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+    color: inherit;
+}
+
+
 /* Links */
 a {
     text-decoration: none;
@@ -101,7 +111,7 @@ a:hover {
     left: 0;
     width: 100%;
     box-sizing: border-box;
-    transition: opacity 0.6s ease;
+    transition: opacity 0.8s ease;
 }
 
 .bio-intro {
@@ -112,9 +122,10 @@ a:hover {
 }
 
 .bio-pieces {
+    top: -12px;
     font-size: 1.2rem;
     line-height: 25px;
-    padding: 0 4%;
+    padding: 0 10%;
     opacity: 0;
     pointer-events: none;
 }
@@ -127,8 +138,6 @@ a:hover {
 .bio-placement.goat-hover .bio-pieces {
     opacity: 1;
 }
-
-
 
 
 
@@ -293,35 +302,7 @@ a:hover {
 
 
 
-
-
-/* Screensize responsiveness */
-@media (max-width: 750px) {
-    #kid1-img {
-        max-width: 120%;
-        margin-left: 60%;
-    }
-    #kid2-img {
-        max-width: 120%;
-        margin-left: 60%;
-    }
-
-    .navbar {
-        font-size: 0.8rem;
-    }
-
-    .nav-links {
-        gap: 0.75rem;
-    }
-
-    .about-container {
-        padding: 0% 10%;
-    }
-}
-
-
 /* Flame ember effect */
-
 #light-trail {
     position: fixed;
     inset: 0;
@@ -338,3 +319,10 @@ a:hover {
 a.about-textflames {
     text-decoration: none;
 }
+
+
+
+
+
+
+

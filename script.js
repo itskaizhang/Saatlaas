@@ -309,55 +309,73 @@ if (emberCanvas) {
 }
 
 
-// hover to reveal images in writing 
+// Hover to reveal images in writing 
 
-const workItems = document.querySelectorAll('.work-item');
+// const workItems = document.querySelectorAll('.work-item');
 
-workItems.forEach(item => {
-    const link = item.querySelector('a');
-    const image = item.querySelector('.work-image');
+// workItems.forEach(item => {
+//     const link = item.querySelector('a');
+//     const image = item.querySelector('.work-image');
 
-    // Skip entries without an image
-    if (!image || !link) return;
+//     // Skip entries without an image
+//     if (!image || !link) return;
 
-    link.addEventListener('mouseenter', () => {
+//     link.addEventListener('mouseenter', () => {
 
-        // Image dimensions
-        const imageWidth = 350;
-        const imageHeight = 310;
-        const margin = 20;
+//         // Image dimensions
+//         const imageWidth = 350;
+//         const imageHeight = 310;
+//         const margin = 20;
 
-        // Random screen coordinates
-        const maxX = Math.max(margin, window.innerWidth - imageWidth - margin);
-        const maxY = Math.max(margin, window.innerHeight - imageHeight - margin);
+//         // Random screen coordinates
+//         const maxX = Math.max(margin, window.innerWidth - imageWidth - margin);
+//         const maxY = Math.max(margin, window.innerHeight - imageHeight - margin);
 
-        const randomX = margin + Math.random() * (maxX - margin);
-        const randomY = margin + Math.random() * (maxY - margin);
+//         const randomX = margin + Math.random() * (maxX - margin);
+//         const randomY = margin + Math.random() * (maxY - margin);
 
-        // Position image
-        image.style.left = `${randomX}px`;
-        image.style.top = `${randomY}px`;
+//         // Position image
+//         image.style.left = `${randomX}px`;
+//         image.style.top = `${randomY}px`;
 
-        // Reveal image
-        image.classList.add('active');
-    });
-
-    link.addEventListener('mouseleave', () => {
-        image.classList.remove('active');
-    });
-});
-
-
-
-// const goat = document.querySelectorAll('.clickable-transparency');
-// const bioPlacement = document.querySelector('.bio-placement');
-
-// if (goat && bioPlacement) {
-//     goat.addEventListener('mouseenter', () => {
-//         bioPlacement.classList.add('goat-hover');
+//         // Reveal image
+//         image.classList.add('active');
 //     });
 
-//     goat.addEventListener('mouseleave', () => {
-//         bioPlacement.classList.remove('goat-hover');
+//     link.addEventListener('mouseleave', () => {
+//         image.classList.remove('active');
 //     });
-// }
+// });
+
+
+
+// Menu toggle
+const menuToggle = document.querySelector(".menu-toggle");
+const navMenu = document.querySelector("#nav-menu");
+
+if (menuToggle && navMenu) {
+
+    function setMenuOpen(isOpen) {
+        navMenu.classList.toggle("open", isOpen);
+
+        menuToggle.setAttribute(
+            "aria-expanded", String(isOpen)
+        );
+
+        menuToggle.setAttribute(
+            "aria-label",
+            isOpen ? "Close navigation" : "Open navigation"
+        );
+    }
+
+    menuToggle.addEventListener("click", () => {
+        const isOpen = !navMenu.classList.contains("open");
+        setMenuOpen(isOpen);
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+            setMenuOpen(false);
+        }
+    });
+}
