@@ -37,10 +37,22 @@
             <div class="nav-left">saatlaas</div>
 
             <!-- middle -->
-           <a href="index.html"><img class="nav-center" src="assets/logo11.png"></a>
+           <a href="index.html" class="nav-logo"><img class="nav-center" src="assets/logo11.png"></a>
 
             <!-- right column -->
-            <ul class="nav-links">
+            <!-- Hamburger menu -->
+            <button class="menu-toggle"
+                    type="button"
+                    aria-label="Open navigation"
+                    aria-expanded="false"
+                    aria-controls="nav-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+
+            <ul class="nav-links" id="nav-menu">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="about.html">About</a></li>
                 <li><a href="writing.html">Writing</a></li>

@@ -74,7 +74,7 @@ a:hover {
 
 ::selection {
     color: rgb(230, 164, 114); 
-    background-color: rgb(57, 89, 57);
+    background-color: #425842;
 }
 
 /* Homepage bio */
@@ -227,7 +227,7 @@ a:hover {
     justify-content: center;
     font-size: 35px;
 }
-/* 
+
 .img-placeholder {
     width: 100%;
     max-width: 600px;
@@ -237,7 +237,7 @@ a:hover {
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 10px;
+    margin-bottom: 15px;
   }
 
 .img-placeholder img {
@@ -249,13 +249,13 @@ a:hover {
 
 .parent {
     display: grid; 
-    font-size: 0.9rem;
+    font-size: 1.1rem;
     text-align: center;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
     padding: 0% 8%;
     row-gap: 40px;
     column-gap: 30px;
-} */
+}
 
 
 .work-list {
