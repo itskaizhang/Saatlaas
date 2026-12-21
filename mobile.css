@@ -8,6 +8,10 @@
 }
 
 @media (max-width: 750px) {
+    html, body {
+        touch-action: manipulation;
+    }
+
     /* index.html */
     body.home {
         min-height: 100dvh;
