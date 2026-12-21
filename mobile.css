@@ -16,17 +16,12 @@
     body.home {
         min-height: 100dvh;
         overflow-x: clip;
-        overflow-y: clip;
     }
 
     #kid1-img,
     #kid2-img {
         max-width: 140%;
         margin-left: 70%;
-    }
-
-    .image-container {
-        overflow: hidden;
     }
 
     /* Navbar */
