@@ -112,6 +112,20 @@ let isHoveringOpaque = false;
   if (window.PointerEvent) {
     document.addEventListener('pointermove', hitTest, { passive: true });
     document.addEventListener('pointerdown', hitTest, { passive: true });
+    
+    document.addEventListener('pointerup', (e) => {
+        if (e.pointerType === 'touch') {
+            isHoveringOpaque = false;
+            onOpaqueLeave();
+        }
+    });
+
+    document.addEventListener('pointercancel', (e) => {
+        if (e.pointerType === 'touch') {
+            isHoveringOpaque = false;
+            onOpaqueLeave();
+        }
+    });
   } else {
     document.addEventListener('touchmove', hitTest, { passive: true });
     document.addEventListener('touchstart', hitTest, { passive: true });

@@ -119,16 +119,21 @@
     }
 
     /* Move text up */
+    .bio-section {
+        height: 75vh;
+    }
+
     .bio-intro {
         top: -80px;
         line-height: 32px;
+        padding: 0% 6%;
     }
 
     .bio-pieces {
         top: -100px;
         font-size: 18px;
         line-height: 24px;
-        padding: 0% 4%;
+        padding: 0% 3%;
     }
 
 
