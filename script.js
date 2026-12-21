@@ -111,21 +111,24 @@ let isHoveringOpaque = false;
   // 3) Use Pointer Events where supported (covers mouse/touch), else fall back:
   if (window.PointerEvent) {
     document.addEventListener('pointermove', hitTest, { passive: true });
-    document.addEventListener('pointerdown', hitTest, { passive: true });
-    
-    document.addEventListener('pointerup', (e) => {
-        if (e.pointerType === 'touch') {
-            isHoveringOpaque = false;
-            onOpaqueLeave();
-        }
-    });
+    document.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'touch') return;
 
-    document.addEventListener('pointercancel', (e) => {
-        if (e.pointerType === 'touch') {
+        if (container.contains(e.target)) {
+            isHoveringOpaque = !isHoveringOpaque;
+
+            if (isHoveringOpaque) {
+                onOpaqueEnter();
+            } else {
+                onOpaqueLeave();
+            }
+        } else if (isHoveringOpaque) {
+            // Tap outside the goat to reset
             isHoveringOpaque = false;
             onOpaqueLeave();
         }
-    });
+    });    
+    
   } else {
     document.addEventListener('touchmove', hitTest, { passive: true });
     document.addEventListener('touchstart', hitTest, { passive: true });
